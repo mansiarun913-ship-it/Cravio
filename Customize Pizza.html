@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Customize Pizza • Cravio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#0d0f14;
+color:white;
+padding-bottom:140px;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+content:'';
+position:fixed;
+width:700px;
+height:700px;
+background:radial-gradient(circle,#ff6b3517,transparent 70%);
+top:-250px;
+right:-250px;
+z-index:-1;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:650px;
+height:650px;
+background:radial-gradient(circle,#ffb34714,transparent 70%);
+bottom:-250px;
+left:-250px;
+z-index:-1;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:sticky;
+top:0;
+z-index:1000;
+padding:18px 0;
+background:rgba(8,8,10,.75);
+backdrop-filter:blur(16px);
+border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.container{
+width:92%;
+max-width:1250px;
+margin:auto;
+}
+
+.nav-content{
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.logo{
+font-size:34px;
+font-weight:800;
+background:linear-gradient(90deg,#ff6b35,#ffb347);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+display:flex;
+gap:12px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+padding:12px 20px;
+border-radius:14px;
+font-size:14px;
+font-weight:600;
+transition:.3s;
+}
+
+.nav-links a:hover{
+background:#ff6b35;
+}
+
+/* MAIN */
+
+.main{
+padding:40px 0;
+}
+
+.layout{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:30px;
+align-items:start;
+}
+
+/* IMAGE */
+
+.image-box{
+background:#151922;
+border-radius:32px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.05);
+position:sticky;
+top:110px;
+}
+
+.image-box img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+/* RIGHT */
+
+.customize-box{
+display:flex;
+flex-direction:column;
+gap:22px;
+}
+
+/* PRODUCT */
+
+.product-card{
+background:#151922;
+border-radius:30px;
+padding:28px;
+border:1px solid rgba(255,255,255,.05);
+}
+
+.product-title{
+font-size:48px;
+font-weight:800;
+margin-bottom:14px;
+}
+
+.base-price{
+font-size:24px;
+font-weight:700;
+color:#ffb347;
+margin-bottom:18px;
+}
+
+.desc{
+color:#b4b4b4;
+line-height:1.8;
+}
+
+/* OPTION SECTION */
+
+.option-section{
+background:#151922;
+border-radius:30px;
+padding:28px;
+border:1px solid rgba(255,255,255,.05);
+}
+
+.section-head{
+margin-bottom:24px;
+}
+
+.section-head h2{
+font-size:28px;
+margin-bottom:8px;
+}
+
+.section-head p{
+color:#9e9e9e;
+font-size:14px;
+}
+
+/* OPTION */
+
+.option{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+border-bottom:1px solid rgba(255,255,255,.06);
+cursor:pointer;
+transition:.3s;
+}
+
+.option:last-child{
+border-bottom:none;
+}
+
+.option:hover{
+transform:translateX(5px);
+}
+
+.option-left{
+display:flex;
+flex-direction:column;
+gap:6px;
+}
+
+.option-title{
+font-size:18px;
+font-weight:600;
+}
+
+.option-price{
+font-size:14px;
+color:#ffb347;
+}
+
+.radio,
+.checkbox{
+width:28px;
+height:28px;
+border:2px solid #ff6b35;
+display:flex;
+align-items:center;
+justify-content:center;
+transition:.3s;
+}
+
+.radio{
+border-radius:50%;
+}
+
+.checkbox{
+border-radius:8px;
+}
+
+.radio.active::after{
+content:'';
+width:14px;
+height:14px;
+border-radius:50%;
+background:#ff6b35;
+}
+
+.checkbox.active{
+background:#ff6b35;
+}
+
+.checkbox.active::after{
+content:'✓';
+font-size:15px;
+font-weight:700;
+}
+
+/* BOTTOM BAR */
+
+.bottom-bar{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+padding:18px;
+background:rgba(10,10,12,.92);
+backdrop-filter:blur(14px);
+display:flex;
+gap:18px;
+align-items:center;
+z-index:1000;
+border-top:1px solid rgba(255,255,255,.06);
+}
+
+.qty-box{
+display:flex;
+align-items:center;
+gap:20px;
+background:#1c212c;
+padding:14px 22px;
+border-radius:18px;
+font-size:22px;
+font-weight:700;
+}
+
+.qty-btn{
+width:34px;
+height:34px;
+background:#ff6b35;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+user-select:none;
+}
+
+.total-box{
+flex:1;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#151922;
+padding:18px 24px;
+border-radius:20px;
+}
+
+.total-text{
+font-size:15px;
+color:#aaa;
+}
+
+.total-price{
+font-size:28px;
+font-weight:800;
+color:#ffb347;
+}
+
+.add-btn{
+padding:18px 34px;
+border:none;
+border-radius:18px;
+background:#ff6b35;
+color:white;
+font-size:18px;
+font-weight:800;
+cursor:pointer;
+transition:.3s;
+}
+
+.add-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 0 25px rgba(255,107,53,.35);
+}
+
+/* MOBILE */
+
+@media(max-width:950px){
+
+.layout{
+grid-template-columns:1fr;
+}
+
+.image-box{
+position:relative;
+top:0;
+}
+
+}
+
+@media(max-width:768px){
+
+.product-title{
+font-size:36px;
+}
+
+.bottom-bar{
+flex-direction:column;
+align-items:stretch;
+}
+
+.total-box{
+width:100%;
+}
+
+.add-btn{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+<div class="container nav-content">
+
+<div class="logo">
+Cravio
+</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="pizza-marketplace.html">Marketplace</a>
+<a href="addtocart.html">Cart</a>
+</div>
+
+</div>
+
+</header>
+
+<!-- MAIN -->
+
+<section class="container main">
+
+<div class="layout">
+
+<!-- IMAGE -->
+
+<div class="image-box">
+
+<img id="pizzaImage"
+src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="customize-box">
+
+<!-- PRODUCT -->
+
+<div class="product-card">
+
+<h1 class="product-title" id="pizzaName">
+Farmhouse Pizza
+</h1>
+
+<div class="base-price">
+Base Price ₹269
+</div>
+
+<p class="desc">
+Customize your pizza with crusts, toppings, drinks and starters.
+Build your perfect pizza experience with Cravio.
+</p>
+
+</div>
+
+<!-- CRUST -->
+
+<div class="option-section">
+
+<div class="section-head">
+<h2>Choose Crust</h2>
+<p>Select one option</p>
+</div>
+
+<div class="option" onclick="selectCrust('Thin Crust',0,this)">
+<div class="option-left">
+<div class="option-title">Thin Crust</div>
+<div class="option-price">Included</div>
+</div>
+<div class="radio active crust-radio"></div>
+</div>
+
+<div class="option" onclick="selectCrust('Cheese Burst',80,this)">
+<div class="option-left">
+<div class="option-title">Cheese Burst</div>
+<div class="option-price">+ ₹80</div>
+</div>
+<div class="radio crust-radio"></div>
+</div>
+
+</div>
+
+<!-- TOPPINGS -->
+
+<div class="option-section">
+
+<div class="section-head">
+<h2>Extra Toppings</h2>
+<p>Add your favorites</p>
+</div>
+
+<div class="option" onclick="toggleAddon('Extra Cheese',40,this)">
+<div class="option-left">
+<div class="option-title">Extra Cheese</div>
+<div class="option-price">+ ₹40</div>
+</div>
+<div class="checkbox"></div>
+</div>
+
+<div class="option" onclick="toggleAddon('Black Olives',35,this)">
+<div class="option-left">
+<div class="option-title">Black Olives</div>
+<div class="option-price">+ ₹35</div>
+</div>
+<div class="checkbox"></div>
+</div>
+
+<div class="option" onclick="toggleAddon('Paneer Cubes',55,this)">
+<div class="option-left">
+<div class="option-title">Paneer Cubes</div>
+<div class="option-price">+ ₹55</div>
+</div>
+<div class="checkbox"></div>
+</div>
+
+</div>
+
+<!-- DRINKS -->
+
+<div class="option-section">
+
+<div class="section-head">
+<h2>Cold Drinks</h2>
+<p>Add refreshing beverages</p>
+</div>
+
+<div class="option" onclick="toggleAddon('Coca Cola',60,this)">
+<div class="option-left">
+<div class="option-title">Coca Cola</div>
+<div class="option-price">+ ₹60</div>
+</div>
+<div class="checkbox"></div>
+</div>
+
+<div class="option" onclick="toggleAddon('Pepsi',60,this)">
+<div class="option-left">
+<div class="option-title">Pepsi</div>
+<div class="option-price">+ ₹60</div>
+</div>
+<div class="checkbox"></div>
+</div>
+
+</div>
+
+<!-- STARTERS -->
+
+<div class="option-section">
+
+<div class="section-head">
+<h2>Starters</h2>
+<p>Add side items</p>
+</div>
+
+<div class="option" onclick="toggleAddon('Garlic Bread',120,this)">
+<div class="option-left">
+<div class="option-title">Garlic Bread</div>
+<div class="option-price">+ ₹120</div>
+</div>
+<div class="checkbox"></div>
+</div>
+
+<div class="option" onclick="toggleAddon('Spring Roll',140,this)">
+<div class="option-left">
+<div class="option-title">Spring Roll</div>
+<div class="option-price">+ ₹140</div>
+</div>
+<div class="checkbox"></div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BOTTOM -->
+
+<div class="bottom-bar">
+
+<div class="qty-box">
+
+<div class="qty-btn" onclick="decreaseQty()">
+−
+</div>
+
+<div id="qty">
+1
+</div>
+
+<div class="qty-btn" onclick="increaseQty()">
++
+</div>
+
+</div>
+
+<div class="total-box">
+
+<div>
+<div class="total-text">
+Total Price
+</div>
+
+<div class="total-price" id="totalPrice">
+₹269
+</div>
+</div>
+
+<button class="add-btn" onclick="addToCart()">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let basePrice = 269;
+
+let qty = 1;
+
+let crustPrice = 0;
+
+let selectedCrust = "Thin Crust";
+
+let addons = [];
+
+function updateTotal(){
+
+let addonsTotal = 0;
+
+addons.forEach(item=>{
+addonsTotal += item.price;
+});
+
+let total = (basePrice + crustPrice + addonsTotal) * qty;
+
+document.getElementById('totalPrice').innerText =
+'₹' + total;
+
+}
+
+function increaseQty(){
+
+qty++;
+
+document.getElementById('qty').innerText = qty;
+
+updateTotal();
+
+}
+
+function decreaseQty(){
+
+if(qty > 1){
+
+qty--;
+
+document.getElementById('qty').innerText = qty;
+
+updateTotal();
+
+}
+
+}
+
+function selectCrust(name,price,element){
+
+selectedCrust = name;
+
+crustPrice = price;
+
+document.querySelectorAll('.crust-radio')
+.forEach(radio=>{
+radio.classList.remove('active');
+});
+
+element.querySelector('.radio')
+.classList.add('active');
+
+updateTotal();
+
+}
+
+function toggleAddon(name,price,element){
+
+const checkbox = element.querySelector('.checkbox');
+
+checkbox.classList.toggle('active');
+
+if(checkbox.classList.contains('active')){
+
+addons.push({
+name:name,
+price:price
+});
+
+}else{
+
+addons = addons.filter(item=> item.name !== name);
+
+}
+
+updateTotal();
+
+}
+
+function addToCart(){
+
+let addonsTotal = 0;
+
+addons.forEach(item=>{
+addonsTotal += item.price;
+});
+
+let finalPrice =
+(basePrice + crustPrice + addonsTotal);
+
+const cartItem = {
+
+id:Date.now(),
+
+name:"Farmhouse Pizza",
+
+image:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&auto=format&fit=crop",
+
+price:finalPrice,
+
+qty:qty,
+
+desc:selectedCrust + " pizza with premium toppings.",
+
+tags:[
+selectedCrust,
+...addons.map(item=>item.name)
+]
+
+};
+
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+cart.push(cartItem);
+
+localStorage.setItem('cart',JSON.stringify(cart));
+
+window.location.href = "addtocart.html";
+
+}
+
+updateTotal();
+
+</script>
+
+</body>
+</html>

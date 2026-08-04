@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pizza Hut • Cravio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#0d0f14;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+content:'';
+position:fixed;
+top:-250px;
+right:-250px;
+width:700px;
+height:700px;
+background:radial-gradient(circle,#ff6b3515,transparent 70%);
+z-index:-1;
+}
+
+body::after{
+content:'';
+position:fixed;
+bottom:-250px;
+left:-250px;
+width:650px;
+height:650px;
+background:radial-gradient(circle,#ffb34712,transparent 70%);
+z-index:-1;
+}
+
+/* CONTAINER */
+
+.container{
+width:92%;
+max-width:1400px;
+margin:auto;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:1000;
+padding:18px 0;
+background:rgba(0,0,0,.55);
+backdrop-filter:blur(16px);
+border-bottom:1px solid rgba(255,255,255,.05);
+transition:.3s;
+}
+
+.navbar.scrolled{
+padding:12px 0;
+background:#0b0c10;
+}
+
+.nav-content{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.logo a{
+text-decoration:none;
+font-size:34px;
+font-weight:800;
+background:linear-gradient(90deg,#ff6b35,#ffb347);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.search-bar{
+flex:1;
+max-width:500px;
+height:54px;
+background:#1a1d24;
+border-radius:18px;
+display:flex;
+align-items:center;
+padding:0 18px;
+border:1px solid rgba(255,255,255,.05);
+}
+
+.search-bar input{
+flex:1;
+height:100%;
+background:none;
+border:none;
+outline:none;
+padding:0 12px;
+color:white;
+font-size:14px;
+}
+
+.search-bar input::placeholder{
+color:#9a9a9a;
+}
+
+.nav-links{
+display:flex;
+gap:12px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+padding:12px 20px;
+border-radius:14px;
+font-size:14px;
+font-weight:600;
+transition:.3s;
+}
+
+.nav-links a:hover,
+.active{
+background:#ff6b35;
+}
+
+/* HERO */
+
+.hero{
+padding-top:90px;
+}
+
+.hero-slider{
+position:relative;
+height:82vh;
+overflow:hidden;
+border-radius:0 0 40px 40px;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+opacity:0;
+transition:1s ease;
+}
+
+.slide.active{
+opacity:1;
+z-index:2;
+}
+
+.slide img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(to right,
+rgba(0,0,0,.9),
+rgba(0,0,0,.4));
+}
+
+.hero-content{
+position:absolute;
+top:50%;
+left:8%;
+transform:translateY(-50%);
+max-width:620px;
+z-index:5;
+}
+
+.hero-badge{
+display:inline-block;
+padding:10px 18px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(10px);
+border-radius:40px;
+font-size:13px;
+font-weight:700;
+margin-bottom:24px;
+}
+
+.hero-content h1{
+font-size:72px;
+line-height:1.05;
+margin-bottom:20px;
+font-weight:800;
+}
+
+.hero-content p{
+font-size:17px;
+line-height:1.8;
+color:#ddd;
+margin-bottom:32px;
+}
+
+.hero-buttons{
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+}
+
+.hero-btn{
+padding:16px 30px;
+background:#ff6b35;
+border-radius:16px;
+text-decoration:none;
+color:white;
+font-weight:700;
+transition:.35s;
+}
+
+.hero-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 15px 40px rgba(255,107,53,.35);
+}
+
+.light-btn{
+background:rgba(255,255,255,.12);
+}
+
+/* DOTS */
+
+.slider-dots{
+position:absolute;
+bottom:28px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:10px;
+z-index:10;
+}
+
+.dot{
+width:12px;
+height:12px;
+border-radius:50%;
+background:rgba(255,255,255,.4);
+cursor:pointer;
+transition:.4s;
+}
+
+.dot.active{
+width:40px;
+border-radius:30px;
+background:#ff6b35;
+}
+
+/* SECTION */
+
+section{
+padding:90px 0;
+}
+
+.section-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+margin-bottom:40px;
+flex-wrap:wrap;
+}
+
+.section-header h2{
+font-size:44px;
+font-weight:800;
+}
+
+.section-header p{
+color:#aaa;
+margin-top:8px;
+}
+
+/* FILTER */
+
+.filter-bar{
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+margin-bottom:40px;
+}
+
+.filter-btn{
+padding:14px 24px;
+border:none;
+border-radius:40px;
+background:#1b1f29;
+color:white;
+font-size:14px;
+font-weight:700;
+cursor:pointer;
+transition:.3s;
+}
+
+.filter-btn:hover{
+transform:translateY(-2px);
+}
+
+.filter-btn.active{
+background:#ff6b35;
+box-shadow:0 0 25px rgba(255,107,53,.35);
+}
+
+/* GRID */
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:28px;
+}
+
+/* CARD */
+
+.card{
+background:#171b25;
+border-radius:28px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.05);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+
+.card-image{
+position:relative;
+height:240px;
+overflow:hidden;
+}
+
+.card-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.5s;
+}
+
+.card:hover img{
+transform:scale(1.08);
+}
+
+.tag{
+position:absolute;
+top:16px;
+left:16px;
+padding:8px 14px;
+border-radius:30px;
+font-size:12px;
+font-weight:700;
+background:#ff6b35;
+}
+
+.rating{
+position:absolute;
+top:16px;
+right:16px;
+padding:8px 13px;
+border-radius:30px;
+background:white;
+color:black;
+font-size:13px;
+font-weight:700;
+}
+
+.type{
+position:absolute;
+bottom:16px;
+left:16px;
+padding:8px 14px;
+border-radius:30px;
+font-size:12px;
+font-weight:700;
+}
+
+.veg{
+background:#00b894;
+}
+
+.nonveg{
+background:#ff4757;
+}
+
+.card-content{
+padding:24px;
+}
+
+.card-content h3{
+font-size:28px;
+margin-bottom:12px;
+}
+
+.card-content p{
+font-size:15px;
+line-height:1.7;
+color:#b4b4b4;
+margin-bottom:22px;
+}
+
+.card-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+}
+
+.price{
+font-size:24px;
+font-weight:800;
+color:#ffb347;
+}
+
+.add-btn{
+padding:14px 24px;
+background:#ff6b35;
+border-radius:14px;
+text-decoration:none;
+color:white;
+font-weight:700;
+transition:.3s;
+}
+
+.add-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 0 25px rgba(255,107,53,.35);
+}
+
+/* FOOTER */
+
+.footer{
+padding:90px 0 30px;
+margin-top:70px;
+border-top:1px solid rgba(255,255,255,.06);
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:40px;
+margin-bottom:40px;
+}
+
+.footer h3{
+font-size:30px;
+margin-bottom:18px;
+color:#ffb347;
+}
+
+.footer h4{
+margin-bottom:18px;
+}
+
+.footer p{
+color:#aaa;
+line-height:1.7;
+}
+
+.footer a{
+display:block;
+margin-bottom:12px;
+text-decoration:none;
+color:#aaa;
+transition:.3s;
+}
+
+.footer a:hover{
+color:#ff6b35;
+}
+
+.copy{
+padding-top:24px;
+border-top:1px solid rgba(255,255,255,.06);
+text-align:center;
+color:#777;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.nav-content{
+flex-wrap:wrap;
+}
+
+.search-bar{
+order:3;
+max-width:100%;
+width:100%;
+}
+
+.hero-content h1{
+font-size:52px;
+}
+
+}
+
+@media(max-width:768px){
+
+.nav-links{
+width:100%;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.hero{
+padding-top:130px;
+}
+
+.hero-slider{
+height:72vh;
+}
+
+.hero-content{
+left:24px;
+right:24px;
+max-width:100%;
+}
+
+.hero-content h1{
+font-size:42px;
+}
+
+.hero-content p{
+font-size:14px;
+}
+
+.hero-buttons{
+flex-direction:column;
+}
+
+.hero-btn{
+width:100%;
+text-align:center;
+}
+
+.section-header h2{
+font-size:34px;
+}
+
+.menu-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+<div class="container nav-content">
+
+<div class="logo">
+<a href="index.html">Cravio</a>
+</div>
+
+<div class="search-bar">
+<span>🍔</span>
+<input type="text" id="searchInput"
+placeholder="Search burgers...">
+<span>🔍</span>
+</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="cuisines.html">Cuisines</a>
+<a href="pizza-marketplace.html">Marketplace</a>
+<a href="cart.html" class="active">Cart</a>
+</div>
+
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-slider">
+
+<div class="slide active">
+
+<img src="image/burger8.jpg">
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<div class="hero-badge">
+🔥 Cheesy & Loaded
+</div>
+
+<h1>
+Loaded with Cheese, Built for Big Cravings. <br>
+
+</h1>
+
+<p>
+Unwrap ultimate deliciousness with mouth-watering veg and non-veg burgers, extra melted cheese, and iconic McDonald's taste in every bite.
+</p>
+
+<div class="hero-buttons">
+<a href="#menu" class="hero-btn">
+Explore Menu
+</a>
+
+<a href="cart.html" class="hero-btn light-btn">
+View Cart
+</a>
+</div>
+
+</div>
+
+</div>
+
+<div class="slide">
+
+<img src="image/burger7.jpg">
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<div class="hero-badge">
+💥 Hot & Crispy
+</div>
+
+<h1>
+Golden, Crispy & Packed with Sizzling Flavor. <br>
+</h1>
+
+<p>
+Melted cheese-loaded burgers packed with exciting flavors and signature crunch.
+</p>
+
+<div class="hero-buttons">
+<a href="#menu" class="hero-btn">
+Order Now
+</a>
+</div>
+
+</div>
+
+</div>
+
+<div class="slider-dots">
+<div class="dot active"></div>
+<div class="dot"></div>
+</div>
+
+</div>
+
+</section>
+
+<!-- MENU -->
+
+<section class="container" id="menu">
+
+<div class="section-header">
+
+<div>
+<h2>Popular Burger Menu</h2>
+<p>Freshly prepared premium burgers</p>
+</div>
+
+</div>
+
+<!-- FILTER -->
+
+<div class="filter-bar">
+
+<button class="filter-btn active"
+data-filter="all">
+All
+</button>
+
+<button class="filter-btn"
+data-filter="veg">
+Veg
+</button>
+
+<button class="filter-btn"
+data-filter="nonveg">
+Non Veg
+</button>
+
+<button class="filter-btn"
+data-filter="top">
+Top Rated
+</button>
+
+</div>
+
+<!-- GRID -->
+
+<div class="menu-grid" id="pizzaGrid">
+
+<!-- CARD -->
+
+<div class="card" data-type="veg top">
+
+<div class="card-image">
+
+<img src="image/burger9.jpg">
+
+<div class="tag">BESTSELLER</div>
+
+<div class="rating">4.9 ★</div>
+
+<div class="type veg">VEG</div>
+
+</div>
+
+<div class="card-content">
+
+<h3>McAloo Tikki Burger</h3>
+
+<p>
+A golden spiced potato & peas patty with tomato mayo and onions.
+</p>
+
+<div class="card-bottom">
+
+<div class="price">
+₹389
+</div>
+
+<a href="customize-pizza.html" class="add-btn">
+Customize
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="card" data-type="veg">
+
+<div class="card-image">
+
+<img src="image/burger10.jpg">
+
+<div class="tag">CHEESY</div>
+
+<div class="rating">4.7 ★</div>
+
+<div class="type veg">VEG</div>
+
+</div>
+
+<div class="card-content">
+
+<h3>McVeggie</h3>
+
+<p>
+A classic veggie patty made with peas, carrots, and potatoes with lettuce and mayo.
+</p>
+
+<div class="card-bottom">
+
+<div class="price">
+₹249
+</div>
+
+<a href="Customize Pizza.html" class="add-btn">
+Customize
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="card" data-type="nonveg top">
+
+<div class="card-image">
+
+<img src="image/burger11.jpg">
+
+<div class="tag">HOT</div>
+
+<div class="rating">4.9 ★</div>
+
+<div class="type nonveg">NON VEG</div>
+
+</div>
+
+<div class="card-content">
+
+<h3>McChicken</h3>
+
+<p>
+Classic breaded chicken patty topped with lettuce and mayonnaise.
+</p>
+
+<div class="card-bottom">
+
+<div class="price">
+₹599
+</div>
+
+<a href="Customize Pizza.html" class="add-btn">
+Customize
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="card" data-type="veg">
+
+<div class="card-image">
+
+<img src="image/burger12.jpg">
+
+<div class="tag">SPICY</div>
+
+<div class="rating">4.6 ★</div>
+
+<div class="type veg">VEG</div>
+
+</div>
+
+<div class="card-content">
+
+<h3>Chicken Maharaja Mac</h3>
+
+<p>
+Double-decker burger with flame-grilled chicken patties, habanero sauce, and cheese.
+</p>
+
+<div class="card-bottom">
+
+<div class="price">
+₹449
+</div>
+
+<a href="customize-pizza.html" class="add-btn">
+Customize
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="container footer-grid">
+
+<div>
+
+<h3>Cravio</h3>
+
+<p>
+Premium food marketplace with modern responsive UI.
+</p>
+
+</div>
+
+<div>
+
+<h4>Company</h4>
+
+<a href="#">About</a>
+<a href="#">Careers</a>
+<a href="#">Contact</a>
+
+</div>
+
+<div>
+
+<h4>Help</h4>
+
+<a href="#">Support</a>
+<a href="#">Privacy</a>
+<a href="#">Terms</a>
+
+</div>
+
+</div>
+
+<div class="copy">
+© 2026 Cravio. All Rights Reserved.
+</div>
+
+</footer>
+
+<script>
+
+/* NAVBAR */
+
+window.addEventListener("scroll",()=>{
+
+document.querySelector(".navbar")
+.classList.toggle("scrolled",window.scrollY > 20);
+
+});
+
+/* SLIDER */
+
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+
+let current = 0;
+
+function showSlide(index){
+
+slides.forEach(slide=>{
+slide.classList.remove("active");
+});
+
+dots.forEach(dot=>{
+dot.classList.remove("active");
+});
+
+slides[index].classList.add("active");
+dots[index].classList.add("active");
+
+}
+
+setInterval(()=>{
+
+current++;
+
+if(current >= slides.length){
+current = 0;
+}
+
+showSlide(current);
+
+},4000);
+
+/* FILTER */
+
+const filterBtns =
+document.querySelectorAll(".filter-btn");
+
+const cards =
+document.querySelectorAll(".card");
+
+filterBtns.forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+filterBtns.forEach(button=>{
+button.classList.remove("active");
+});
+
+btn.classList.add("active");
+
+const filter = btn.dataset.filter;
+
+cards.forEach(card=>{
+
+if(filter === "all"){
+
+card.style.display = "block";
+
+}
+
+else{
+
+if(card.dataset.type.includes(filter)){
+
+card.style.display = "block";
+
+}
+
+else{
+
+card.style.display = "none";
+
+}
+
+}
+
+});
+
+});
+
+});
+
+/* SEARCH */
+
+const searchInput =
+document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup",()=>{
+
+const searchValue =
+searchInput.value.toLowerCase();
+
+cards.forEach(card=>{
+
+const title =
+card.querySelector("h3")
+.innerText.toLowerCase();
+
+if(title.includes(searchValue)){
+
+card.style.display = "block";
+
+}
+
+else{
+
+card.style.display = "none";
+
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Cravio Cart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#0d0f14;
+color:white;
+overflow-x:hidden;
+padding-bottom:140px;
+}
+
+/* BACKGROUND */
+
+body::before{
+content:'';
+position:fixed;
+width:700px;
+height:700px;
+background:radial-gradient(circle,#ff6b3518,transparent 70%);
+top:-250px;
+right:-250px;
+z-index:-1;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:650px;
+height:650px;
+background:radial-gradient(circle,#ffb34712,transparent 70%);
+bottom:-250px;
+left:-250px;
+z-index:-1;
+}
+
+/* CONTAINER */
+
+.container{
+width:92%;
+max-width:1350px;
+margin:auto;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:sticky;
+top:0;
+z-index:1000;
+padding:18px 0;
+background:rgba(8,8,10,.75);
+backdrop-filter:blur(16px);
+border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.nav-content{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.logo{
+font-size:34px;
+font-weight:800;
+background:linear-gradient(90deg,#ff6b35,#ffb347);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+padding:12px 20px;
+border-radius:14px;
+font-size:14px;
+font-weight:600;
+transition:.3s;
+}
+
+.nav-links a:hover,
+.active{
+background:#ff6b35;
+}
+
+/* HEADER */
+
+.header{
+padding:55px 0 35px;
+}
+
+.header h1{
+font-size:60px;
+font-weight:800;
+margin-bottom:14px;
+}
+
+.header p{
+color:#b4b4b4;
+line-height:1.8;
+font-size:16px;
+max-width:700px;
+}
+
+/* LAYOUT */
+
+.layout{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:28px;
+align-items:start;
+}
+
+/* BOX */
+
+.cart-box,
+.summary-box{
+background:#151922;
+border-radius:30px;
+padding:28px;
+border:1px solid rgba(255,255,255,.05);
+}
+
+.cart-title,
+.summary-title{
+font-size:30px;
+font-weight:800;
+margin-bottom:28px;
+}
+
+/* CART ITEM */
+
+.cart-item{
+display:flex;
+gap:22px;
+padding:24px 0;
+border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.cart-item:last-child{
+border-bottom:none;
+}
+
+.item-image{
+width:160px;
+height:145px;
+border-radius:24px;
+overflow:hidden;
+flex-shrink:0;
+}
+
+.item-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.item-content{
+flex:1;
+}
+
+.item-top{
+display:flex;
+justify-content:space-between;
+gap:20px;
+}
+
+.item-title{
+font-size:28px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.item-desc{
+font-size:14px;
+line-height:1.7;
+color:#aaaaaa;
+max-width:500px;
+}
+
+.tags{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:16px;
+}
+
+.tag{
+padding:8px 14px;
+background:#1f2430;
+border-radius:30px;
+font-size:12px;
+font-weight:700;
+color:#ffb347;
+}
+
+.item-price{
+font-size:28px;
+font-weight:800;
+color:#ffb347;
+}
+
+.item-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:22px;
+}
+
+/* QUANTITY */
+
+.qty-box{
+display:flex;
+align-items:center;
+gap:18px;
+background:#1d222d;
+padding:12px 18px;
+border-radius:18px;
+font-size:20px;
+font-weight:700;
+}
+
+.qty-btn{
+width:34px;
+height:34px;
+border-radius:10px;
+background:#ff6b35;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+transition:.3s;
+user-select:none;
+}
+
+.qty-btn:hover{
+transform:scale(1.08);
+}
+
+/* REMOVE */
+
+.remove-btn{
+padding:12px 20px;
+border:none;
+background:#ff4757;
+color:white;
+font-weight:700;
+border-radius:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+.remove-btn:hover{
+transform:translateY(-2px);
+}
+
+/* SUMMARY */
+
+.summary-box{
+position:sticky;
+top:110px;
+}
+
+.bill-row,
+.total-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.bill-row{
+font-size:16px;
+color:#c5c5c5;
+}
+
+.total-row{
+padding-top:24px;
+border-top:1px solid rgba(255,255,255,.08);
+font-size:28px;
+font-weight:800;
+margin-top:25px;
+}
+
+.total-price{
+color:#ffb347;
+}
+
+/* CHECKOUT */
+
+.checkout-btn{
+width:100%;
+height:64px;
+border:none;
+border-radius:20px;
+background:#ff6b35;
+color:white;
+font-size:20px;
+font-weight:800;
+margin-top:28px;
+cursor:pointer;
+transition:.3s;
+}
+
+.checkout-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 0 30px rgba(255,107,53,.35);
+}
+
+/* EMPTY */
+
+.empty-cart{
+text-align:center;
+padding:80px 20px;
+}
+
+.empty-cart h2{
+font-size:38px;
+margin-bottom:16px;
+}
+
+.empty-cart p{
+color:#999;
+margin-bottom:28px;
+}
+
+.shop-btn{
+display:inline-block;
+padding:16px 30px;
+background:#ff6b35;
+color:white;
+text-decoration:none;
+border-radius:18px;
+font-weight:700;
+}
+
+/* MOBILE */
+
+@media(max-width:950px){
+
+.layout{
+grid-template-columns:1fr;
+}
+
+.summary-box{
+position:relative;
+top:0;
+}
+
+}
+
+@media(max-width:768px){
+
+.header h1{
+font-size:42px;
+}
+
+.cart-item{
+flex-direction:column;
+}
+
+.item-image{
+width:100%;
+height:240px;
+}
+
+.item-top{
+flex-direction:column;
+}
+
+.item-bottom{
+flex-direction:column;
+align-items:flex-start;
+gap:18px;
+}
+
+.nav-content{
+flex-direction:column;
+}
+
+.nav-links{
+justify-content:center;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+<div class="container nav-content">
+
+<div class="logo">
+Cravio
+</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="cuisines.html">Cuisines</a>
+<a href="pizza-marketplace.html">Marketplace</a>
+<a href="addtocart.html" class="active">Cart</a>
+</div>
+
+</div>
+
+</header>
+
+<!-- HEADER -->
+
+<section class="container header">
+
+<h1>Your Cart</h1>
+
+<p>
+Add, remove and update your items in real-time with smooth cart functionality.
+</p>
+
+</section>
+
+<!-- MAIN -->
+
+<section class="container">
+
+<div class="layout">
+
+<!-- LEFT -->
+
+<div class="cart-box">
+
+<h2 class="cart-title">
+Cart Items
+</h2>
+
+<div id="cartItems"></div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="summary-box">
+
+<h2 class="summary-title">
+Bill Summary
+</h2>
+
+<div class="bill-row">
+<span>Subtotal</span>
+<span id="subtotal">₹0</span>
+</div>
+
+<div class="bill-row">
+<span>Delivery Fee</span>
+<span id="delivery">₹49</span>
+</div>
+
+<div class="bill-row">
+<span>GST & Charges</span>
+<span id="gst">₹38</span>
+</div>
+
+<div class="total-row">
+<span>Total</span>
+<span class="total-price"
+id="totalPrice">
+
+₹0
+
+</span>
+</div>
+
+<button class="checkout-btn">
+Proceed To Checkout
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+/* REAL CART */
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+/* RENDER */
+
+function renderCart(){
+
+const cartItems =
+document.getElementById('cartItems');
+
+if(cart.length === 0){
+
+cartItems.innerHTML = `
+
+<div class="empty-cart">
+
+<h2>Your Cart Is Empty</h2>
+
+<p>
+Add delicious pizzas and drinks to continue.
+</p>
+
+<a href="pizza-marketplace.html"
+class="shop-btn">
+
+Explore Menu
+
+</a>
+
+</div>
+
+`;
+
+updateSummary();
+return;
+
+}
+
+cartItems.innerHTML = '';
+
+cart.forEach(item=>{
+
+const tagsHTML = item.tags
+? item.tags.map(tag=>{
+
+return `
+<div class="tag">${tag}</div>
+`;
+
+}).join('')
+: '';
+
+cartItems.innerHTML += `
+
+<div class="cart-item">
+
+<div class="item-image">
+<img src="${item.image}">
+</div>
+
+<div class="item-content">
+
+<div class="item-top">
+
+<div>
+
+<h3 class="item-title">
+${item.name}
+</h3>
+
+<p class="item-desc">
+${item.desc || 'Fresh customized pizza'}
+</p>
+
+<div class="tags">
+${tagsHTML}
+</div>
+
+</div>
+
+<div class="item-price">
+₹${item.price * item.qty}
+</div>
+
+</div>
+
+<div class="item-bottom">
+
+<div class="qty-box">
+
+<div class="qty-btn"
+onclick="decreaseQty(${item.id})">
+
+−
+
+</div>
+
+<div>
+${item.qty}
+</div>
+
+<div class="qty-btn"
+onclick="increaseQty(${item.id})">
+
++
+
+</div>
+
+</div>
+
+<button class="remove-btn"
+onclick="removeItem(${item.id})">
+
+Remove
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+updateSummary();
+
+}
+
+/* INCREASE */
+
+function increaseQty(id){
+
+cart = cart.map(item=>{
+
+if(item.id === id){
+
+item.qty += 1;
+
+}
+
+return item;
+
+});
+
+saveCart();
+
+}
+
+/* DECREASE */
+
+function decreaseQty(id){
+
+cart = cart.map(item=>{
+
+if(item.id === id && item.qty > 1){
+
+item.qty -= 1;
+
+}
+
+return item;
+
+});
+
+saveCart();
+
+}
+
+/* REMOVE */
+
+function removeItem(id){
+
+cart = cart.filter(item=> item.id !== id);
+
+saveCart();
+
+}
+
+/* SAVE */
+
+function saveCart(){
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+renderCart();
+
+}
+
+/* SUMMARY */
+
+function updateSummary(){
+
+let subtotal = 0;
+
+cart.forEach(item=>{
+
+subtotal += item.price * item.qty;
+
+});
+
+let delivery =
+cart.length > 0 ? 49 : 0;
+
+let gst =
+cart.length > 0 ? 38 : 0;
+
+let total =
+subtotal + delivery + gst;
+
+document.getElementById('subtotal')
+.innerText = '₹' + subtotal;
+
+document.getElementById('delivery')
+.innerText = '₹' + delivery;
+
+document.getElementById('gst')
+.innerText = '₹' + gst;
+
+document.getElementById('totalPrice')
+.innerText = '₹' + total;
+
+}
+
+/* INITIAL */
+
+renderCart();
+
+</script>
+
+</body>
+</html>

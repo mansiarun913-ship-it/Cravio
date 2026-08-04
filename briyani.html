@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cravio • Pizza Marketplace</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#0c0d12;
+color:white;
+overflow-x:hidden;
+}
+
+a{
+text-decoration:none;
+color:white;
+}
+
+.container{
+width:92%;
+max-width:1400px;
+margin:auto;
+}
+
+/* ================= BACKGROUND ================= */
+
+body::before{
+content:"";
+position:fixed;
+top:-200px;
+right:-180px;
+width:700px;
+height:700px;
+background:radial-gradient(circle,#ff6b3518,transparent 70%);
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:fixed;
+bottom:-250px;
+left:-180px;
+width:650px;
+height:650px;
+background:radial-gradient(circle,#ffb34715,transparent 70%);
+z-index:-1;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:18px 0;
+background:rgba(10,10,12,.6);
+backdrop-filter:blur(18px);
+border-bottom:1px solid rgba(255,255,255,.06);
+z-index:1000;
+transition:.4s;
+}
+
+.navbar.scrolled{
+padding:12px 0;
+background:#0d0e13;
+}
+
+.nav-content{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.logo{
+font-size:34px;
+font-weight:800;
+background:linear-gradient(90deg,#ff6b35,#ffb347);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.search-bar{
+flex:1;
+max-width:520px;
+height:54px;
+background:#181b22;
+border-radius:18px;
+display:flex;
+align-items:center;
+padding:0 18px;
+gap:12px;
+border:1px solid rgba(255,255,255,.05);
+}
+
+.search-bar input{
+flex:1;
+background:none;
+border:none;
+outline:none;
+color:white;
+font-size:14px;
+}
+
+.search-bar input::placeholder{
+color:#999;
+}
+
+.nav-links{
+display:flex;
+gap:12px;
+}
+
+.nav-links a{
+padding:12px 20px;
+border-radius:14px;
+font-size:14px;
+font-weight:600;
+transition:.35s;
+}
+
+.nav-links a:hover{
+background:#ff6b35;
+transform:translateY(-2px);
+box-shadow:0 0 25px rgba(255,107,53,.45);
+}
+
+.cart-btn{
+background:#ff6b35;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+padding-top:95px;
+}
+
+.hero-slider{
+position:relative;
+height:88vh;
+overflow:hidden;
+border-radius:36px;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+opacity:0;
+transition:1s ease;
+}
+
+.slide.active{
+opacity:1;
+z-index:2;
+}
+
+.slide img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(
+to right,
+rgba(0,0,0,.9),
+rgba(0,0,0,.45),
+rgba(0,0,0,.2)
+);
+}
+
+.hero-content{
+position:absolute;
+top:50%;
+left:7%;
+transform:translateY(-50%);
+max-width:620px;
+z-index:5;
+}
+
+.hero-tag{
+display:inline-block;
+padding:10px 18px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(10px);
+border-radius:40px;
+font-size:13px;
+font-weight:700;
+margin-bottom:24px;
+}
+
+.hero-content h1{
+font-size:78px;
+line-height:1.05;
+margin-bottom:22px;
+font-weight:800;
+}
+
+.hero-content p{
+font-size:17px;
+line-height:1.8;
+color:#ddd;
+margin-bottom:34px;
+max-width:560px;
+}
+
+.hero-buttons{
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+}
+
+.hero-btn{
+padding:16px 30px;
+border-radius:18px;
+background:#ff6b35;
+font-weight:700;
+transition:.35s;
+}
+
+.hero-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 15px 40px rgba(255,107,53,.4);
+}
+
+.light-btn{
+background:rgba(255,255,255,.12);
+border:1px solid rgba(255,255,255,.1);
+backdrop-filter:blur(12px);
+}
+
+.slider-dots{
+position:absolute;
+bottom:30px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:12px;
+z-index:10;
+}
+
+.dot{
+width:14px;
+height:14px;
+border-radius:50%;
+background:rgba(255,255,255,.4);
+cursor:pointer;
+transition:.4s;
+}
+
+.dot.active{
+width:42px;
+border-radius:30px;
+background:#ff6b35;
+}
+
+/* ================= SECTION ================= */
+
+section{
+padding:90px 0;
+}
+
+.section-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:40px;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.section-header h2{
+font-size:46px;
+font-weight:800;
+}
+
+.section-header p{
+margin-top:8px;
+color:#aaa;
+}
+
+.live{
+color:#ffb347;
+font-weight:700;
+}
+
+/* ================= FILTER ================= */
+
+.filter-bar{
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+margin-bottom:45px;
+}
+
+.filter-btn{
+padding:14px 24px;
+border:none;
+border-radius:50px;
+background:#1a1d25;
+color:white;
+font-size:14px;
+font-weight:700;
+cursor:pointer;
+transition:.35s;
+}
+
+.filter-btn:hover{
+transform:translateY(-3px);
+}
+
+.filter-btn.active{
+background:#ff6b35;
+box-shadow:0 0 25px rgba(255,107,53,.4);
+}
+
+/* ================= GRID ================= */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+/* ================= CARD ================= */
+
+.card{
+background:#171b25;
+border-radius:30px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.06);
+transition:.45s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+border-color:#ff6b35;
+box-shadow:0 25px 50px rgba(0,0,0,.45);
+}
+
+.card-image{
+position:relative;
+height:250px;
+overflow:hidden;
+}
+
+.card-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.5s;
+}
+
+.card:hover img{
+transform:scale(1.08);
+}
+
+.offer{
+position:absolute;
+top:18px;
+left:18px;
+padding:8px 14px;
+border-radius:40px;
+background:#ff6b35;
+font-size:12px;
+font-weight:700;
+}
+
+.rating{
+position:absolute;
+top:18px;
+right:18px;
+padding:8px 14px;
+border-radius:40px;
+background:white;
+color:black;
+font-size:13px;
+font-weight:700;
+}
+
+.type{
+position:absolute;
+bottom:18px;
+left:18px;
+padding:8px 16px;
+border-radius:40px;
+font-size:12px;
+font-weight:700;
+}
+
+.veg{
+background:#00b894;
+}
+
+.nonveg{
+background:#ff4757;
+}
+
+.card-content{
+padding:24px;
+}
+
+.card-content h3{
+font-size:28px;
+margin-bottom:12px;
+}
+
+.card-content p{
+font-size:15px;
+line-height:1.7;
+color:#b8b8b8;
+margin-bottom:24px;
+}
+
+.card-bottom{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:16px;
+}
+
+.price{
+font-size:24px;
+font-weight:800;
+color:#ffb347;
+}
+
+.order-btn{
+padding:13px 24px;
+border-radius:16px;
+background:#ff6b35;
+font-weight:700;
+transition:.35s;
+}
+
+.order-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 0 25px rgba(255,107,53,.4);
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+padding:90px 0 35px;
+margin-top:70px;
+border-top:1px solid rgba(255,255,255,.06);
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:40px;
+margin-bottom:40px;
+}
+
+.footer h3{
+font-size:30px;
+margin-bottom:18px;
+color:#ffb347;
+}
+
+.footer h4{
+margin-bottom:18px;
+}
+
+.footer p{
+color:#a5a5a5;
+line-height:1.7;
+}
+
+.footer a{
+display:block;
+margin-bottom:12px;
+color:#aaa;
+transition:.3s;
+}
+
+.footer a:hover{
+color:#ff6b35;
+transform:translateX(4px);
+}
+
+.copy{
+padding-top:25px;
+border-top:1px solid rgba(255,255,255,.06);
+text-align:center;
+color:#777;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+
+.hero-content h1{
+font-size:60px;
+}
+
+}
+
+@media(max-width:900px){
+
+.nav-content{
+flex-wrap:wrap;
+}
+
+.search-bar{
+order:3;
+width:100%;
+max-width:100%;
+}
+
+.hero-slider{
+height:78vh;
+}
+
+.hero-content h1{
+font-size:54px;
+}
+
+}
+
+@media(max-width:768px){
+
+.nav-links{
+width:100%;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.hero{
+padding-top:140px;
+}
+
+.hero-slider{
+height:72vh;
+border-radius:28px;
+}
+
+.hero-content{
+left:24px;
+right:24px;
+max-width:100%;
+}
+
+.hero-content h1{
+font-size:42px;
+}
+
+.hero-content p{
+font-size:14px;
+}
+
+.hero-buttons{
+flex-direction:column;
+}
+
+.hero-btn{
+width:100%;
+text-align:center;
+}
+
+.section-header h2{
+font-size:34px;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.filter-bar{
+overflow-x:auto;
+flex-wrap:nowrap;
+padding-bottom:10px;
+}
+
+.filter-bar::-webkit-scrollbar{
+display:none;
+}
+
+.filter-btn{
+white-space:nowrap;
+}
+
+}
+
+@media(max-width:480px){
+
+.logo{
+font-size:28px;
+}
+
+.hero-content h1{
+font-size:36px;
+}
+
+.section-header h2{
+font-size:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+<div class="container nav-content">
+
+<div class="logo">
+Cravio
+</div>
+
+<div class="search-bar">
+<span>🥘</span>
+<input type="text" placeholder="Search biryani restaurants">
+<span>🔍</span>
+</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="cuisines.html">Cuisines</a>
+<a href="cart.html" class="cart-btn">Cart</a>
+</div>
+
+</div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero container">
+
+<div class="hero-slider">
+
+<div class="slide active">
+
+<img src="image1/briyani.jpg">
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<div class="hero-tag">
+ROYAL BIRYANI EXPERIENCE
+</div>
+
+<h1>
+Discover Best Biryani Brands
+</h1>
+
+<p>
+Satisfy your cravings with slow-cooked dum biryani, flavorful salan, and the best restaurant offers near you.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#briyani-grid" class="hero-btn">
+Explore Menu
+</a>
+
+<a href="#" class="hero-btn light-btn">
+Best Offers
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="slide">
+
+<img src="image1/briyani1.jpg">
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<div class="hero-tag">
+THE ROYAL DUM EXPERIENCE
+</div>
+
+<h1>
+Happiness between two buns  <br>
+</h1>
+
+<p>
+Rich aromatics, tender slow-cooked meat, and golden birista crunch crafted for biryani lovers.</p>
+
+<div class="hero-buttons">
+
+<a href="#briyani-grid" class="hero-btn">
+Order Now
+</a>
+
+<a href="#" class="hero-btn light-btn">
+View Deals
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="slide">
+
+<img src="image1/briyani2.jpg">
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<div class="hero-tag">
+🔥 HOT DUM DEALS
+</div>
+
+<h1>
+On Royal Biryani Platters</h1>
+
+<p>
+Get aromatic biryani, sizzling kebabs, and sweet phirni with unbeatable discounts.
+<br>
+Get royal biryani, tender starters, and dessert with unbeatable discounts.</p>
+
+<div class="hero-buttons">
+
+<a href="#briyani-grid" class="hero-btn">
+Grab Offer
+</a>
+
+<a href="#" class="hero-btn light-btn">
+See More
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="slider-dots">
+<div class="dot active"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= BIRYANI GRID ================= -->
+
+<section class="container" id="briyani-grid">
+
+<div class="section-header">
+
+<div>
+<h2>Biryani Marketplace</h2>
+<p>Premium Biryani Stores & Restaurants</p>
+</div>
+
+<div class="live">
+Live Restaurants • 32
+</div>
+
+</div>
+
+<!-- FILTER -->
+
+<div class="filter-bar">
+
+<button class="filter-btn active" data-filter="all">
+All
+</button>
+
+<button class="filter-btn" data-filter="veg">
+Veg
+</button>
+
+<button class="filter-btn" data-filter="nonveg">
+Non Veg
+</button>
+
+<button class="filter-btn" data-filter="top">
+Top Rated
+</button>
+
+</div>
+
+<!-- GRID -->
+
+<div class="grid">
+
+<!-- CARD -->
+
+<div class="card" data-type="veg top">
+
+<div class="card-image">
+
+<img src="image1/briyani3.jpg">
+
+<div class="offer">20% OFF</div>
+
+<div class="rating">4.9 ★</div>
+
+<div class="type veg">NON VEG</div>
+
+</div>
+
+<div class="card-content">
+
+<h3>Persian Darbar</h3>
+
+<p>
+From Sizzling Charcoal Kebabs to Dum-Cooked Royal Biryani.
+</p>
+
+<div class="card-bottom">
+
+<div class="price">₹249</div>
+
+<a href="persian-darbar.html" class="order-btn">
+View Menu
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="card" data-type="nonveg top">
+
+<div class="card-image">
+
+<img src="image1/briyani4.jpg">
+
+<div class="offer">₹120 OFF</div>
+
+<div class="rating">4.1 ★</div>
+
+<div class="type nonveg">VEG/NON VEG</div>
+
+</div>
+
+<div class="card-content">
+
+<h3>Lucky Restaurant</h3>
+
+<p>
+A Legacy of Flavor You Can Count On.
+</p>
+
+<div class="card-bottom">
+
+<div class="price">₹299</div>
+
+<a href="mcdo.html" class="order-btn">
+View Menu
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="card" data-type="veg">
+
+<div class="card-image">
+
+<img src="image1/briyani5.jpg">
+
+<div class="offer">40% OFF</div>
+
+<div class="rating">4.7 ★</div>
+
+<div class="type veg">VEG</div>
+
+</div>
+
+<div class="card-content">
+
+<h3>Delhi Darbar</h3>
+
+<p>
+The Royal Court of Authentic Mughlai.
+</p>
+
+<div class="card-bottom">
+
+<div class="price">₹279</div>
+
+<a href="#" class="order-btn">
+View Menu
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="card" data-type="nonveg">
+
+<div class="card-image">
+
+<img src="image1/briyani6.jpg">
+
+<div class="offer">BUY 1 GET 1</div>
+
+<div class="rating">4.6 ★</div>
+
+<div class="type nonveg">NON VEG</div>
+
+</div>
+
+<div class="card-content">
+
+<h3>Hotel Deluxe</h3>
+
+<p>
+Deluxe Flavors, Unforgettable Meals.
+</p>
+
+<div class="card-bottom">
+
+<div class="price">₹320</div>
+
+<a href="#" class="order-btn">
+View Menu
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+<div class="container footer-grid">
+
+<div>
+
+<h3>Cravio</h3>
+
+<p>
+Premium food marketplace experience with smooth animations and responsive layouts.
+</p>
+
+</div>
+
+<div>
+
+<h4>Company</h4>
+
+<a href="#">About</a>
+<a href="#">Careers</a>
+<a href="#">Contact</a>
+
+</div>
+
+<div>
+
+<h4>Help</h4>
+
+<a href="#">Support</a>
+<a href="#">Privacy</a>
+<a href="#">Terms</a>
+
+</div>
+
+<div>
+
+<h4>Follow Us</h4>
+
+<a href="#">Instagram</a>
+<a href="#">Twitter</a>
+<a href="#">YouTube</a>
+
+</div>
+
+</div>
+
+<div class="copy">
+© 2026 Cravio. All Rights Reserved.
+</div>
+
+</footer>
+
+<script>
+
+/* NAVBAR */
+
+window.addEventListener("scroll",()=>{
+
+document.querySelector(".navbar")
+.classList.toggle("scrolled",window.scrollY > 20);
+
+});
+
+/* HERO SLIDER */
+
+const slides=document.querySelectorAll(".slide");
+const dots=document.querySelectorAll(".dot");
+
+let current=0;
+
+function showSlide(index){
+
+slides.forEach(slide=>{
+slide.classList.remove("active");
+});
+
+dots.forEach(dot=>{
+dot.classList.remove("active");
+});
+
+slides[index].classList.add("active");
+dots[index].classList.add("active");
+
+}
+
+dots.forEach((dot,index)=>{
+
+dot.addEventListener("click",()=>{
+
+current=index;
+showSlide(current);
+
+});
+
+});
+
+setInterval(()=>{
+
+current++;
+
+if(current>=slides.length){
+current=0;
+}
+
+showSlide(current);
+
+},4500);
+
+/* FILTER */
+
+const filterBtns=document.querySelectorAll(".filter-btn");
+const cards=document.querySelectorAll(".card");
+
+filterBtns.forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+filterBtns.forEach(button=>{
+button.classList.remove("active");
+});
+
+btn.classList.add("active");
+
+const filter=btn.dataset.filter;
+
+cards.forEach(card=>{
+
+if(filter==="all"){
+
+card.style.display="block";
+
+}else{
+
+if(card.dataset.type.includes(filter)){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+}
+
+});
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

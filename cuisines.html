@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cravio • Cuisines</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#0a0b10;
+color:white;
+overflow-x:hidden;
+}
+
+a{
+text-decoration:none;
+color:white;
+}
+
+.container{
+width:92%;
+max-width:1400px;
+margin:auto;
+}
+
+/* ================= BACKGROUND ================= */
+
+body::before{
+content:"";
+position:fixed;
+top:-200px;
+right:-150px;
+width:700px;
+height:700px;
+background:radial-gradient(circle,#ff6b351d,transparent 70%);
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:fixed;
+bottom:-250px;
+left:-180px;
+width:650px;
+height:650px;
+background:radial-gradient(circle,#ffb34715,transparent 70%);
+z-index:-1;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:18px 0;
+z-index:1000;
+background:rgba(10,10,12,.6);
+backdrop-filter:blur(18px);
+border-bottom:1px solid rgba(255,255,255,.06);
+transition:.4s;
+}
+
+.navbar.scrolled{
+padding:12px 0;
+background:#0d0e13;
+}
+
+.nav-content{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.logo{
+font-size:34px;
+font-weight:800;
+background:linear-gradient(90deg,#ff6b35,#ffb347);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.search-bar{
+flex:1;
+max-width:520px;
+height:54px;
+background:#181b22;
+border-radius:18px;
+display:flex;
+align-items:center;
+padding:0 18px;
+gap:12px;
+border:1px solid rgba(255,255,255,.05);
+}
+
+.search-bar input{
+flex:1;
+height:100%;
+background:none;
+border:none;
+outline:none;
+color:white;
+font-size:14px;
+}
+
+.search-bar input::placeholder{
+color:#999;
+}
+
+.nav-links{
+display:flex;
+gap:12px;
+}
+
+.nav-links a{
+padding:12px 20px;
+border-radius:14px;
+font-size:14px;
+font-weight:600;
+transition:.35s;
+}
+
+.nav-links a:hover{
+background:#ff6b35;
+transform:translateY(-2px);
+box-shadow:0 0 25px rgba(255,107,53,.45);
+}
+
+.cart-btn{
+background:#ff6b35;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+padding-top:95px;
+}
+
+.hero-banner{
+position:relative;
+height:88vh;
+border-radius:36px;
+overflow:hidden;
+}
+
+.hero-banner img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.hero-overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(
+to right,
+rgba(0,0,0,.88),
+rgba(0,0,0,.45),
+rgba(0,0,0,.15)
+);
+}
+
+.hero-content{
+position:absolute;
+top:50%;
+left:7%;
+transform:translateY(-50%);
+max-width:650px;
+z-index:5;
+}
+
+.hero-tag{
+display:inline-block;
+padding:10px 18px;
+border-radius:50px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(10px);
+font-size:13px;
+font-weight:700;
+margin-bottom:24px;
+}
+
+.hero-content h1{
+font-size:82px;
+line-height:1.05;
+margin-bottom:22px;
+font-weight:800;
+}
+
+.hero-content p{
+font-size:17px;
+line-height:1.8;
+color:#ddd;
+margin-bottom:34px;
+max-width:580px;
+}
+
+.hero-buttons{
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+}
+
+.hero-btn{
+padding:16px 30px;
+border-radius:18px;
+background:#ff6b35;
+font-weight:700;
+transition:.35s;
+}
+
+.hero-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 15px 40px rgba(255,107,53,.4);
+}
+
+.light-btn{
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,.1);
+}
+
+/* ================= SECTION ================= */
+
+section{
+padding:90px 0;
+}
+
+.section-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:40px;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.section-header h2{
+font-size:46px;
+font-weight:800;
+}
+
+.section-header p{
+margin-top:8px;
+color:#aaa;
+}
+
+.back-btn{
+padding:14px 24px;
+background:#181b22;
+border-radius:16px;
+font-weight:700;
+transition:.35s;
+}
+
+.back-btn:hover{
+background:#ff6b35;
+transform:translateY(-2px);
+}
+
+/* ================= GRID ================= */
+
+.cuisine-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+/* ================= CARD ================= */
+
+.card{
+background:#171b25;
+border-radius:30px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.06);
+transition:.45s;
+position:relative;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 25px 50px rgba(0,0,0,.45);
+border-color:#ff6b35;
+}
+
+.card-image{
+position:relative;
+height:240px;
+overflow:hidden;
+}
+
+.card-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.5s;
+}
+
+.card:hover img{
+transform:scale(1.08);
+}
+
+.card-overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(to top,rgba(0,0,0,.75),transparent);
+}
+
+.badge{
+position:absolute;
+top:18px;
+left:18px;
+padding:8px 15px;
+border-radius:40px;
+background:#ff6b35;
+font-size:12px;
+font-weight:700;
+}
+
+.card-content{
+padding:24px;
+}
+
+.card-content h3{
+font-size:28px;
+margin-bottom:12px;
+}
+
+.card-content p{
+font-size:15px;
+line-height:1.7;
+color:#b8b8b8;
+margin-bottom:24px;
+}
+
+.card-footer{
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.rating{
+padding:10px 14px;
+border-radius:14px;
+background:#222632;
+font-size:14px;
+font-weight:700;
+}
+
+.explore{
+font-weight:700;
+color:#ffb347;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+padding:90px 0 35px;
+margin-top:60px;
+border-top:1px solid rgba(255,255,255,.06);
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:40px;
+margin-bottom:40px;
+}
+
+.footer h3{
+font-size:30px;
+margin-bottom:18px;
+color:#ffb347;
+}
+
+.footer h4{
+margin-bottom:18px;
+}
+
+.footer p{
+color:#a5a5a5;
+line-height:1.7;
+}
+
+.footer a{
+display:block;
+margin-bottom:12px;
+color:#aaa;
+transition:.3s;
+}
+
+.footer a:hover{
+color:#ff6b35;
+transform:translateX(4px);
+}
+
+.copy{
+padding-top:28px;
+border-top:1px solid rgba(255,255,255,.06);
+text-align:center;
+color:#777;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+
+.hero-content h1{
+font-size:62px;
+}
+
+}
+
+@media(max-width:900px){
+
+.nav-content{
+flex-wrap:wrap;
+}
+
+.search-bar{
+order:3;
+width:100%;
+max-width:100%;
+}
+
+.hero-banner{
+height:78vh;
+}
+
+.hero-content h1{
+font-size:54px;
+}
+
+}
+
+@media(max-width:768px){
+
+.nav-links{
+width:100%;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.hero{
+padding-top:140px;
+}
+
+.hero-banner{
+height:72vh;
+border-radius:26px;
+}
+
+.hero-content{
+left:24px;
+right:24px;
+max-width:100%;
+}
+
+.hero-content h1{
+font-size:42px;
+}
+
+.hero-content p{
+font-size:14px;
+}
+
+.hero-buttons{
+flex-direction:column;
+}
+
+.hero-btn{
+width:100%;
+text-align:center;
+}
+
+.section-header h2{
+font-size:34px;
+}
+
+.cuisine-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:480px){
+
+.logo{
+font-size:28px;
+}
+
+.hero-content h1{
+font-size:36px;
+}
+
+.section-header h2{
+font-size:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+<div class="container nav-content">
+
+<div class="logo">
+Cravio
+</div>
+
+<div class="search-bar">
+<span>🍔</span>
+<input type="text" placeholder="Search cuisines & restaurants">
+<span>🔍</span>
+</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="cuisines.html">Cuisines</a>
+<a href="cart.html" class="cart-btn">Cart</a>
+</div>
+
+</div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero container">
+
+<div class="hero-banner">
+
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop">
+
+<div class="hero-overlay"></div>
+
+<div class="hero-content">
+
+<div class="hero-tag">
+PREMIUM FOOD EXPERIENCE
+</div>
+
+<h1>
+Discover <br>
+Your Cravings
+</h1>
+
+<p>
+Explore trending cuisines, premium restaurants and delicious dishes crafted for food lovers.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#cuisines" class="hero-btn">
+Explore Cuisines
+</a>
+
+<a href="index.html" class="hero-btn light-btn">
+Back Home
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= CUISINES ================= -->
+
+<section class="container" id="cuisines">
+
+<div class="section-header">
+
+<div>
+<h2>Popular Categories</h2>
+<p>Choose your favorite cuisine</p>
+</div>
+
+<a href="index.html" class="back-btn">
+← Back Home
+</a>
+
+</div>
+
+<div class="cuisine-grid">
+
+<!-- CARD -->
+
+<a href="pizza-marketplace.html" class="card">
+
+<div class="card-image">
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200">
+
+<div class="card-overlay"></div>
+
+<div class="badge">Popular</div>
+
+</div>
+
+<div class="card-content">
+
+<h3>Pizza</h3>
+
+<p>
+Cheesy loaded pizzas with premium toppings and delicious crusts.
+</p>
+
+<div class="card-footer">
+
+<div class="rating">
+4.9 ★
+</div>
+
+<div class="explore">
+Explore →
+</div>
+
+</div>
+
+</div>
+
+</a>
+
+<!-- CARD -->
+
+<a href="burger.html" class="card">
+
+<div class="card-image">
+
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200">
+
+<div class="card-overlay"></div>
+
+<div class="badge">Trending</div>
+
+</div>
+
+<div class="card-content">
+
+<h3>Burgers</h3>
+
+<p>
+Juicy burgers stacked with crispy patties and tasty sauces.
+</p>
+
+<div class="card-footer">
+
+<div class="rating">
+4.8 ★
+</div>
+
+<div class="explore">
+Explore →
+</div>
+
+</div>
+
+</div>
+
+</a>
+
+<!-- CARD -->
+
+<a href="biryani.html" class="card">
+
+<div class="card-image">
+
+<img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?q=80&w=1200">
+
+<div class="card-overlay"></div>
+
+<div class="badge">Best Seller</div>
+
+</div>
+
+<div class="card-content">
+
+<h3>Biryani</h3>
+
+<p>
+Authentic spicy biryanis cooked with rich aromatic flavours.
+</p>
+
+<div class="card-footer">
+
+<div class="rating">
+4.9 ★
+</div>
+
+<div class="explore">
+Explore →
+</div>
+
+</div>
+
+</div>
+
+</a>
+
+<!-- CARD -->
+
+<a href="dessert.html" class="card">
+
+<div class="card-image">
+
+<img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1200">
+
+<div class="card-overlay"></div>
+
+<div class="badge">Sweet</div>
+
+</div>
+
+<div class="card-content">
+
+<h3>Desserts</h3>
+
+<p>
+Cakes, waffles, pastries and delicious premium sweet treats.
+</p>
+
+<div class="card-footer">
+
+<div class="rating">
+4.7 ★
+</div>
+
+<div class="explore">
+Explore →
+</div>
+
+</div>
+
+</div>
+
+</a>
+
+<!-- CARD -->
+
+<a href="noodles.html" class="card">
+
+<div class="card-image">
+
+<img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?q=80&w=1200">
+
+<div class="card-overlay"></div>
+
+<div class="badge">Asian</div>
+
+</div>
+
+<div class="card-content">
+
+<h3>Noodles</h3>
+
+<p>
+Hot spicy noodles tossed with vegetables and exotic sauces.
+</p>
+
+<div class="card-footer">
+
+<div class="rating">
+4.6 ★
+</div>
+
+<div class="explore">
+Explore →
+</div>
+
+</div>
+
+</div>
+
+</a>
+
+
+
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+<div class="container footer-grid">
+
+<div>
+
+<h3>Cravio</h3>
+
+<p>
+Premium food delivery experience with modern UI and smooth animations.
+</p>
+
+</div>
+
+<div>
+
+<h4>Company</h4>
+
+<a href="#">About</a>
+<a href="#">Careers</a>
+<a href="#">Contact</a>
+
+</div>
+
+<div>
+
+<h4>Help</h4>
+
+<a href="#">Support</a>
+<a href="#">Privacy</a>
+<a href="#">Terms</a>
+
+</div>
+
+<div>
+
+<h4>Social</h4>
+
+<a href="#">Instagram</a>
+<a href="#">Twitter</a>
+<a href="#">YouTube</a>
+
+</div>
+
+</div>
+
+<div class="copy">
+© 2026 Cravio. All Rights Reserved.
+</div>
+
+</footer>
+
+<script>
+
+/* NAVBAR */
+
+window.addEventListener("scroll",()=>{
+
+document.querySelector(".navbar")
+.classList.toggle("scrolled",window.scrollY > 20);
+
+});
+
+</script>
+
+</body>
+</html>
